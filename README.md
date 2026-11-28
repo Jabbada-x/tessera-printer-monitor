@@ -1,3 +1,5 @@
+<a href="https://www.buymeacoffee.com/Jabbada" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+
 # 3D Printer Monitor
 
 See your 3D printer’s status and progress on Tessera. The 1×1 tile shows the current status, a percentage and a progress bar. As space increases, the tile can show the estimated remaining time, print file, current layer and temperatures. A full-page tile has room for the bed, four print heads and the chamber.
