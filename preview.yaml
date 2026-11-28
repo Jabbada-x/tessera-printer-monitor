@@ -1,0 +1,51 @@
+tiles:
+  - tile: printer
+    name: Creator 5 Pro
+    options:
+      status: sensor.creator_status
+      progress: sensor.creator_progress
+      file: sensor.creator_file
+      remaining: sensor.creator_remaining
+      bed: sensor.creator_bed
+      tool_1: sensor.creator_head_1
+      tool_2: sensor.creator_head_2
+      tool_3: sensor.creator_head_3
+      tool_4: sensor.creator_head_4
+      chamber: sensor.creator_chamber
+    sizes: [1x1, 2x1, 2x2, 3x2, 3x3, full]
+  - tile: printer
+    name: Workshop printer
+    options:
+      status: sensor.workshop_status
+      progress: sensor.workshop_progress
+      remaining: sensor.workshop_remaining
+      layer: sensor.workshop_layer
+      layers: sensor.workshop_layers
+      tool_1: sensor.workshop_nozzle
+    sizes: [1x1, 3x3]
+  - tile: printer
+    name: Offline creator
+    options: {status: sensor.offline_status, progress: sensor.offline_progress}
+    sizes: [1x1]
+  - tile: printer
+    name: New printer
+    sizes: [1x1]
+states:
+  sensor.creator_status: {state: printing}
+  sensor.creator_progress: {state: '63.7', attributes: {unit_of_measurement: '%'}}
+  sensor.creator_file: {state: Bearing bracket V4.3mf}
+  sensor.creator_remaining: {state: '5021', attributes: {unit_of_measurement: s}}
+  sensor.creator_bed: {state: '66', attributes: {unit_of_measurement: '°C'}}
+  sensor.creator_head_1: {state: '213', attributes: {unit_of_measurement: '°C'}}
+  sensor.creator_head_2: {state: '165', attributes: {unit_of_measurement: '°C'}}
+  sensor.creator_head_3: {state: '34', attributes: {unit_of_measurement: '°C'}}
+  sensor.creator_head_4: {state: '31', attributes: {unit_of_measurement: '°C'}}
+  sensor.creator_chamber: {state: '41', attributes: {unit_of_measurement: '°C'}}
+  sensor.workshop_status: {state: paused}
+  sensor.workshop_progress: {state: '0', attributes: {unit_of_measurement: '%'}}
+  sensor.workshop_remaining: {state: '24', attributes: {unit_of_measurement: min}}
+  sensor.workshop_layer: {state: '3'}
+  sensor.workshop_layers: {state: '48'}
+  sensor.workshop_nozzle: {state: '392', attributes: {unit_of_measurement: '°F'}}
+  sensor.offline_status: {state: unavailable}
+  sensor.offline_progress: {state: unavailable}

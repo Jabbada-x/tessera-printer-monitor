@@ -1,0 +1,51 @@
+{
+  "_meta": {
+    "name": "Deutsch"
+  },
+  "app": {
+    "name": "3D-Druckmonitor",
+    "summary": "Zeigt Druckfortschritt, Restzeit und Temperaturen deines 3D-Druckers aus Home Assistant.",
+    "tile_name": "3D-Drucker",
+    "example": "Druckt · 64%",
+    "status": "Druckstatus",
+    "progress": "Druckfortschritt (%)",
+    "file": "Druckdatei",
+    "remaining": "Restzeit",
+    "bed": "Betttemperatur",
+    "tool_1": "Temperatur Werkzeug 1",
+    "tool_2": "Temperatur Werkzeug 2",
+    "tool_3": "Temperatur Werkzeug 3",
+    "tool_4": "Temperatur Werkzeug 4",
+    "chamber": "Bauraumtemperatur",
+    "layer": "Aktuelle Schicht",
+    "layers": "Schichten gesamt"
+  },
+  "screen": {
+    "select_status": "Status wählen",
+    "offline": "Offline",
+    "unknown": "Unbekannt",
+    "printing": "Druckt",
+    "busy": "Beschäftigt",
+    "calibrating": "Kalibriert",
+    "paused": "Pausiert",
+    "pausing": "Hält an",
+    "idle": "Bereit",
+    "ready": "Bereit",
+    "completed": "Fertig",
+    "error": "Fehler",
+    "heating": "Heizt",
+    "preparing": "Startet",
+    "cancelled": "Abgebrochen",
+    "canceling": "Bricht ab",
+    "loading": "Lädt",
+    "slicing": "Slicing",
+    "remaining": "Noch",
+    "layer": "Schicht",
+    "bed": "Bett",
+    "tool_1": "Kopf 1",
+    "tool_2": "Kopf 2",
+    "tool_3": "Kopf 3",
+    "tool_4": "Kopf 4",
+    "chamber": "Bauraum"
+  }
+}

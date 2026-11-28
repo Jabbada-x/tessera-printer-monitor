@@ -1,0 +1,99 @@
+id: printer_monitor
+version: 0.1.0
+api: '0.25'
+icon: printer-3d
+maintainer: Jabbada-x
+license: MIT
+stage: beta
+topics:
+- tech
+attributes:
+- ai-developed
+boards: any
+flash_kb: 24
+tiles:
+- id: printer
+  name: tile_name
+  sizes:
+    min: 1x1
+    max: 9x9
+    full: true
+  memory: 5120
+  example: example
+  options:
+  - id: status
+    kind: entity
+    domains:
+    - sensor
+    label: status
+  - id: progress
+    kind: entity
+    domains:
+    - sensor
+    label: progress
+    attributes:
+    - unit_of_measurement
+  - id: file
+    kind: entity
+    domains:
+    - sensor
+    label: file
+  - id: remaining
+    kind: entity
+    domains:
+    - sensor
+    label: remaining
+    attributes:
+    - unit_of_measurement
+  - id: bed
+    kind: entity
+    domains:
+    - sensor
+    label: bed
+    attributes:
+    - unit_of_measurement
+  - id: tool_1
+    kind: entity
+    domains:
+    - sensor
+    label: tool_1
+    attributes:
+    - unit_of_measurement
+  - id: tool_2
+    kind: entity
+    domains:
+    - sensor
+    label: tool_2
+    attributes:
+    - unit_of_measurement
+  - id: tool_3
+    kind: entity
+    domains:
+    - sensor
+    label: tool_3
+    attributes:
+    - unit_of_measurement
+  - id: tool_4
+    kind: entity
+    domains:
+    - sensor
+    label: tool_4
+    attributes:
+    - unit_of_measurement
+  - id: chamber
+    kind: entity
+    domains:
+    - sensor
+    label: chamber
+    attributes:
+    - unit_of_measurement
+  - id: layer
+    kind: entity
+    domains:
+    - sensor
+    label: layer
+  - id: layers
+    kind: entity
+    domains:
+    - sensor
+    label: layers

@@ -1,0 +1,41 @@
+name: Validate plugin
+on:
+  push:
+    paths-ignore: ['**.md', 'store.png', 'publishing/**', '.github/workflows/store-image.yml']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: plugin}
+      - uses: actions/checkout@v4
+        with: {repository: MaxGramser/tessera-plugins, path: catalog}
+      - run: pip install pyyaml
+      - run: TESSERA_REF=main python3 catalog/tools/check.py plugin
+      - run: bash tests/run.sh
+        working-directory: plugin
+  preview:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: plugin}
+      - uses: actions/checkout@v4
+        with: {repository: MaxGramser/tessera-plugins, path: catalog}
+      - run: sudo apt-get update -qq && sudo apt-get install -y libsdl2-dev python3-venv
+      - run: python3 catalog/tools/preview.py --setup
+      - run: SDL_VIDEODRIVER=dummy python3 catalog/tools/preview.py plugin --strict
+      - run: SDL_VIDEODRIVER=dummy python3 catalog/tools/store_image.py plugin --from plugin/.preview
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tessera-preview
+          include-hidden-files: true
+          path: |
+            plugin/.preview/
+            plugin/store.png

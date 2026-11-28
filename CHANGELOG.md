@@ -1,0 +1,7 @@
+# Changelog
+
+## 0.1.0
+
+- Added a 3D printer tile with status, percentage and a progress bar at 1×1.
+- Larger layouts show the print file, remaining time, layer and up to six temperature readings.
+- Assign Home Assistant sensors per tile for Creator 5, Creator 5 Pro and other printers with compatible readings.

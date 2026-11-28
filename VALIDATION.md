@@ -1,0 +1,31 @@
+# Validation and Tessera Store release
+
+Use the official Tessera catalog tools and Python 3.11 or newer.
+
+```sh
+git clone https://github.com/MaxGramser/tessera-plugins ../tessera-plugins
+TESSERA_REF=main python3 ../tessera-plugins/tools/check.py .
+bash tests/run.sh
+python3 ../tessera-plugins/tools/preview.py --setup
+python3 ../tessera-plugins/tools/preview.py . --strict
+python3 ../tessera-plugins/tools/store_image.py . --from .preview
+```
+
+The preview fixture uses synthetic Creator 5 Pro and generic sensor readings. It covers 1×1 through full-page layouts and includes a second printer with Fahrenheit and layer readings, an offline printer and an unconfigured tile.
+
+## Results for 0.1.0
+
+On 28 November 2026, the catalog check and C++ sensor tests passed. The official strict simulator rendered CYD, Guition, Waveshare 4.3-inch portrait and JC8012P4A1 in light and dark with zero warnings, using Tessera main at `18d6fc1` and ESPHome 2026.9.0. The checked screenshots produced the included 1280 × 720 store image.
+
+The manifest budgets 5,120 bytes for the tile's state and up to 26 LVGL objects. The 24 KB flash allocation is an estimate from the optimized host object. Target-board builds and a live print on physical hardware are pending.
+
+## Release steps
+
+Before release, inspect both themes, especially the 1×1 tile and the full Creator 5 Pro layout. Install on a Tessera screen and verify the selected entities through a real print, including idle, printing, pause, completion and loss of availability. Check that the firmware fits the target board and review the declared memory and flash estimates.
+
+1. Host the plugin in a public GitHub repository with issues enabled. The prepared community entry assumes `Jabbada-x/tessera-printer-monitor`. Update it if the final repository differs.
+2. Run **Validate plugin** on the default branch. Commit the generated `store.png` after inspecting it. The **Import verified store image** workflow can commit the PNG from a successful default-branch run.
+3. Create the GitHub release `v0.1.0` from the commit containing the manifest, changelog and verified image.
+4. Open a pull request to the official catalog with `publishing/community/printer_monitor.yaml` installed as `community/printer_monitor.yaml`.
+
+[Tessera publishing requirements](https://github.com/MaxGramser/tessera-plugins/blob/main/docs/PUBLISHING.md)

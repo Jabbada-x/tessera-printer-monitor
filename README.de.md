@@ -1,0 +1,28 @@
+# 3D-Druckmonitor
+
+Die 1×1-Kachel zeigt Druckstatus, Prozentwert und Fortschrittsbalken. Mit mehr Platz kommen geschätzte Restzeit, Druckdatei, Schicht und Temperaturen hinzu. Die Ganzseitenansicht bietet Platz für das Bett, vier Druckköpfe und den Bauraum.
+
+## Einrichtung
+
+1. Den Drucker in Home Assistant einrichten und prüfen, ob Status und Fortschritt Werte liefern. Für Creator 5 und Creator 5 Pro die [FlashForge Creator 5 Integration](https://github.com/Jabbada-x/ha-flashforge-creator5) verwenden.
+2. Das Plugin in Tessera zum Display hinzufügen. Zur lokalen Installation diesen Ordner im Home-Assistant-Konfigurationsordner unter `tessera-plugins/printer_monitor/` ablegen und in Tessera auswählen. Beim Hinzufügen wird die Firmware neu gebaut.
+3. Im Layout die Kachel **3D-Drucker** hinzufügen und die Sensoren für **Druckstatus** und **Druckfortschritt** auswählen.
+4. Die Kachel bei Bedarf vergrößern und weitere Sensoren zuweisen. Beim Creator 5 stehen Druckdatei, Restzeit, Bett und vier Druckköpfe zur Auswahl. Beim Pro kommt der Bauraum hinzu. Felder ohne passenden Sensor können leer bleiben.
+5. Für einen weiteren Drucker eine zweite Kachel mit dessen eigenen Sensoren anlegen.
+
+## Andere Drucker
+
+OctoPrint liefert beispielsweise Druckerstatus, Fortschritt, Dateiname sowie aktuelle Bett- und Düsentemperaturen. Für die Restzeit lässt sich aus dem geschätzten Endzeitpunkt per Home-Assistant-Template ein Dauer-Sensor ableiten. [OctoPrint-Integration](https://www.home-assistant.io/integrations/octoprint/#sensor)
+
+| Messwert | Erwarteter Home-Assistant-Sensor |
+| --- | --- |
+| Status | Text. Bekannte Zustände werden übersetzt, weitere erscheinen im Original. |
+| Fortschritt | Zahlenwert von 0 bis 100 mit `%` oder ohne Einheit. Quellen von 0 bis 1 per Template-Sensor auf Prozent umrechnen. |
+| Restzeit | Zahlenwert in `s`, `min` oder `h`. |
+| Datei | Datei- oder Auftragsname als Text. |
+| Temperaturen | Zahlenwerte in °C, °F oder K. Die kleinen Balken haben eine gemeinsame Skala von 0 bis 300 °C. |
+| Schicht | Optionale Zahlensensoren für aktuelle Schicht und Gesamtzahl. |
+
+Fehlt der Fortschritt, zeigt die Kachel einen Strich und einen leeren Balken. Die Restzeit folgt der zuletzt gemeldeten Schätzung. Tessera liefert jeder Kachel die ausgewählten Sensorwerte. Die Drucker-Zugangsdaten bleiben in der Home-Assistant-Integration.
+
+[Validierung und Store-Veröffentlichung](VALIDATION.md)

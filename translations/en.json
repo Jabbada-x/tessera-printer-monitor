@@ -1,0 +1,51 @@
+{
+  "_meta": {
+    "name": "English"
+  },
+  "app": {
+    "name": "3D Printer Monitor",
+    "summary": "See print progress, time left and temperatures from your 3D printer in Home Assistant.",
+    "tile_name": "3D Printer",
+    "example": "Printing · 64%",
+    "status": "Print status",
+    "progress": "Print progress (%)",
+    "file": "Print file",
+    "remaining": "Remaining time",
+    "bed": "Bed temperature",
+    "tool_1": "Tool 1 temperature",
+    "tool_2": "Tool 2 temperature",
+    "tool_3": "Tool 3 temperature",
+    "tool_4": "Tool 4 temperature",
+    "chamber": "Chamber temperature",
+    "layer": "Current layer",
+    "layers": "Total layers"
+  },
+  "screen": {
+    "select_status": "Set status",
+    "offline": "Offline",
+    "unknown": "Unknown",
+    "printing": "Printing",
+    "busy": "Busy",
+    "calibrating": "Calibrating",
+    "paused": "Paused",
+    "pausing": "Pausing",
+    "idle": "Idle",
+    "ready": "Ready",
+    "completed": "Finished",
+    "error": "Error",
+    "heating": "Heating",
+    "preparing": "Preparing",
+    "cancelled": "Cancelled",
+    "canceling": "Cancelling",
+    "loading": "Loading",
+    "slicing": "Slicing",
+    "remaining": "Left",
+    "layer": "Layer",
+    "bed": "Bed",
+    "tool_1": "Tool 1",
+    "tool_2": "Tool 2",
+    "tool_3": "Tool 3",
+    "tool_4": "Tool 4",
+    "chamber": "Chamber"
+  }
+}
