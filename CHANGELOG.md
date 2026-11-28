@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Emphasized the print status with larger, bolder type where space allows.
+
 ## 0.1.0
 
 - Added a 3D printer tile with status, percentage and a progress bar at 1×1.

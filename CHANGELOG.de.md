@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.1
+
+- Der Druckstatus erscheint bei ausreichend Platz größer und kräftiger.
+
 ## 0.1.0
 
 - Neue Druckerkachel mit Status, Prozentanzeige und Fortschrittsbalken ab 1×1.

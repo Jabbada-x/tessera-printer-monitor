@@ -75,7 +75,7 @@ class PrinterTile : public tessera::Tile {
     const int body = ui::line_height(Font::BODY);
     const int gap = ui::px(6);
     const int header = ui::line_height(Font::TITLE) +
-        std::max(ui::line_height(Font::VALUE), ui::line_height(Font::BODY_LARGE)) + 2 * gap + ui::px(10);
+        std::max(ui::line_height(Font::VALUE), ui::line_height(Font::TITLE)) + 2 * gap + ui::px(10);
     // Reserve room for all detail lines and three rows of temperatures before enlarging the header.
     const int details = 3 * (body + gap) + 3 * (body + gap + ui::px(3) + ui::px(7));
     large_ = !compact_ && thermal_columns() >= 2 && height_ >= header + details;
@@ -206,7 +206,19 @@ class PrinterTile : public tessera::Tile {
     }
 
     const bool inline_header = !compact_ && width_ >= ui::px(108);
-    const Font status_font = large_ ? Font::BODY_LARGE : Font::BODY;
+    const int status_room = inline_header
+        ? width_ - ui::text_width("100%", large_ ? Font::VALUE : Font::HEADLINE) - gap - ui::px(2)
+        : width_;
+    Font status_font = Font::BODY;
+    for (auto candidate : {Font::TITLE, Font::BODY_LARGE}) {
+      const int status_height = ui::line_height(candidate);
+      const int header = inline_header ? std::max(status_height, line) : status_height + line;
+      if (ui::text_width(status, candidate) <= status_room &&
+          title_height + header + gap + bar_height <= height_) {
+        status_font = candidate;
+        break;
+      }
+    }
     const int status_line = ui::line_height(status_font);
     Font value_font = Font::BODY;
     if (compact_ || inline_header) {
@@ -235,8 +247,8 @@ class PrinterTile : public tessera::Tile {
       label(progress_, percentage, value_font, width_ - percent_width,
             top + (header_height - value_line) / 2, percent_width);
     } else {
-      label(status_, status, Font::BODY, 0, top, width_, compact_);
-      label(progress_, percentage, value_font, 0, top + line, width_, compact_);
+      label(status_, status, status_font, 0, top, width_, compact_);
+      label(progress_, percentage, value_font, 0, top + status_line, width_, compact_);
     }
     ui::set_color(status_, theme::INK);
     ui::set_color(progress_, theme::INK);
