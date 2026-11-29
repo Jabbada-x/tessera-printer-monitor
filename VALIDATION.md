@@ -17,6 +17,8 @@ The preview fixture uses synthetic Creator 5 Pro and generic sensor readings. It
 
 On 29 November 2026, the catalog check and C++ sensor tests passed. The strict simulator rendered all four reference profiles in light and dark with zero warnings, using Tessera main at `b9c6a49`. The 2×2, larger and full-page previews were used to verify readable temperature labels and scaling in square, landscape and portrait layouts. The store image was regenerated from this run.
 
+The maintainer also tested version 0.1.2 successfully on physical 4-, 7- and 10-inch Tessera displays.
+
 ## Results for 0.1.1
 
 The catalog check and C++ sensor tests passed. The strict simulator rendered all four reference profiles in light and dark with zero warnings after the status typography change. The store image uses these renders.
