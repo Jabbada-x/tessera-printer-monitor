@@ -5,10 +5,14 @@ Die 1×1-Kachel zeigt Druckstatus, Prozentwert und Fortschrittsbalken. Mit mehr 
 ## Einrichtung
 
 1. Den Drucker in Home Assistant einrichten und prüfen, ob Status und Fortschritt Werte liefern. Für Creator 5 und Creator 5 Pro die [FlashForge Creator 5 Integration](https://github.com/Jabbada-x/ha-flashforge-creator5) verwenden.
-2. Das Plugin in Tessera zum Display hinzufügen. Zur lokalen Installation diesen Ordner im Home-Assistant-Konfigurationsordner unter `tessera-plugins/printer_monitor/` ablegen und in Tessera auswählen. Beim Hinzufügen wird die Firmware neu gebaut.
+2. In Tessera unter **Plugins** den **3D-Druckmonitor** auswählen, zum Display hinzufügen und den Firmware-Bau sowie die Installation abwarten.
 3. Im Layout die Kachel **3D-Drucker** hinzufügen und die Sensoren für **Druckstatus** und **Druckfortschritt** auswählen.
 4. Die Kachel bei Bedarf vergrößern und weitere Sensoren zuweisen. Beim Creator 5 stehen Druckdatei, Restzeit, Bett und vier Druckköpfe zur Auswahl. Beim Pro kommt der Bauraum hinzu. Felder ohne passenden Sensor können leer bleiben.
 5. Für einen weiteren Drucker eine zweite Kachel mit dessen eigenen Sensoren anlegen.
+
+## Installation über GitHub oder einen lokalen Ordner
+
+Unter **Plugins** lässt sich das [GitHub-Repository](https://github.com/Jabbada-x/tessera-printer-monitor) auch per Link hinzufügen. Für eine lokale Installation diesen Ordner unter `tessera-plugins/printer_monitor/` im Home-Assistant-Konfigurationsordner ablegen und in Tessera auswählen.
 
 ## Andere Drucker
 
@@ -24,5 +28,7 @@ OctoPrint liefert beispielsweise Druckerstatus, Fortschritt, Dateiname sowie akt
 | Schicht | Optionale Zahlensensoren für aktuelle Schicht und Gesamtzahl. |
 
 Fehlt der Fortschritt, zeigt die Kachel einen Strich und einen leeren Balken. Die Restzeit folgt der zuletzt gemeldeten Schätzung. Tessera liefert jeder Kachel die ausgewählten Sensorwerte. Die Drucker-Zugangsdaten bleiben in der Home-Assistant-Integration.
+
+Version 0.1.2 wurde erfolgreich auf Tessera-Displays mit 4, 7 und 10 Zoll getestet.
 
 [Validierung und Store-Veröffentlichung](VALIDATION.md)
