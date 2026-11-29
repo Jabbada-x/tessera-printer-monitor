@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Scaled text, charts and spacing on tiles from 2×2 up to full screen.
+
 ## 0.1.1
 
 - Emphasized the print status with larger, bolder type where space allows.

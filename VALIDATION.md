@@ -13,6 +13,10 @@ python3 ../tessera-plugins/tools/store_image.py . --from .preview
 
 The preview fixture uses synthetic Creator 5 Pro and generic sensor readings. It covers 1×1 through full-page layouts and includes a second printer with Fahrenheit and layer readings, an offline printer and an unconfigured tile.
 
+## Results for 0.1.2
+
+On 29 November 2026, the catalog check and C++ sensor tests passed. The strict simulator rendered all four reference profiles in light and dark with zero warnings, using Tessera main at `b9c6a49`. The 2×2, larger and full-page previews were used to verify readable temperature labels and scaling in square, landscape and portrait layouts. The store image was regenerated from this run.
+
 ## Results for 0.1.1
 
 The catalog check and C++ sensor tests passed. The strict simulator rendered all four reference profiles in light and dark with zero warnings after the status typography change. The store image uses these renders.
@@ -31,7 +35,7 @@ Before release, inspect both themes, especially the 1×1 tile and the full Creat
 
 1. Host the plugin in a public GitHub repository with issues enabled. The prepared community entry assumes `Jabbada-x/tessera-printer-monitor`. Update it if the final repository differs.
 2. Run **Validate plugin** on the default branch. Commit the generated `store.png` after inspecting it. The **Import verified store image** workflow can commit the PNG from a successful default-branch run.
-3. Create the GitHub release `v0.1.1` from the commit containing the manifest, changelog and verified image.
+3. Create the GitHub release `v0.1.2` from the commit containing the manifest, changelog and verified image.
 4. Open a pull request to the official catalog with `publishing/community/printer_monitor.yaml` installed as `community/printer_monitor.yaml`.
 
 [Tessera publishing requirements](https://github.com/MaxGramser/tessera-plugins/blob/main/docs/PUBLISHING.md)

@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.1.2
+
+- Schrift, Balken und Abstände passen sich ab 2×2 an die Kachelfläche an.
+
 ## 0.1.1
 
 - Der Druckstatus erscheint bei ausreichend Platz größer und kräftiger.

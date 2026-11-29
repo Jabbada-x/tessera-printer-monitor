@@ -72,13 +72,7 @@ class PrinterTile : public tessera::Tile {
     height_ = context.height;
     configured_ = selected(context, "status");
     compact_ = context.columns == 1 && context.rows == 1;
-    const int body = ui::line_height(Font::BODY);
-    const int gap = ui::px(6);
-    const int header = ui::line_height(Font::TITLE) +
-        std::max(ui::line_height(Font::VALUE), ui::line_height(Font::TITLE)) + 2 * gap + ui::px(10);
-    // Reserve room for all detail lines and three rows of temperatures before enlarging the header.
-    const int details = 3 * (body + gap) + 3 * (body + gap + ui::px(3) + ui::px(7));
-    large_ = !compact_ && thermal_columns() >= 2 && height_ >= header + details;
+    large_ = context.full || (context.columns >= 2 && context.rows >= 2);
     status_ = ui::label(context.parent, Font::BODY, theme::INK);
     progress_ = ui::label(context.parent, Font::BODY, theme::INK);
     progress_bar_.create(context.parent);
@@ -171,12 +165,11 @@ class PrinterTile : public tessera::Tile {
     return value >= 0 && value <= 1000000 && std::floor(value) == value;
   }
 
-  int thermal_columns() const {
-    const int gap = ui::px(10);
+  int thermal_columns(Font font, int gap) const {
     int min_cell = ui::px(98);
     for (const char *key : temperature_keys) {
       const std::string sample = std::string(plugin_->text(key)) + " 1832 °F";
-      min_cell = std::max(min_cell, ui::text_width(sample, Font::BODY) + ui::px(3));
+      min_cell = std::max(min_cell, ui::text_width(sample, font) + ui::px(3));
     }
     return std::clamp((width_ + gap) / (min_cell + gap), 1, 3);
   }
@@ -192,9 +185,67 @@ class PrinterTile : public tessera::Tile {
 
   void paint() {
     const int line = ui::line_height(Font::BODY);
-    const int gap = ui::px(large_ ? 6 : 3);
-    const int bar_height = ui::px(compact_ ? 4 : large_ ? 10 : 7);
-    const int title_height = title_ ? ui::line_height(Font::TITLE) + gap : 0;
+    const bool inline_header = !compact_ && width_ >= ui::px(108);
+    const int detail_count = static_cast<int>(!remaining_text_.empty()) +
+        static_cast<int>(!file_text_.empty()) + static_cast<int>(!layer_text_.empty());
+    const int temperature_count = std::count_if(temperatures_.begin(), temperatures_.end(),
+        [](const Temperature &temperature) { return !temperature.reading.empty(); });
+    const int column_gap = ui::px(10);
+    int gap = ui::px(3);
+    int bar_height = ui::px(compact_ ? 4 : 7);
+    int track_height = ui::px(3);
+    int row_gap = ui::px(7);
+    Font detail_font = Font::BODY;
+    Font preferred_value = Font::HEADLINE;
+    Font preferred_status = Font::TITLE;
+    bool with_title = false;
+    int columns = thermal_columns(detail_font, column_gap);
+    int top_padding = 0;
+
+    if (large_) {
+      // Fit every available reading before using extra height for typography and spacing.
+      for (auto font : {Font::HEADLINE, Font::TITLE, Font::BODY_LARGE, Font::BODY}) {
+        if (!file_text_.empty() && ui::text_width(file_text_.c_str(), font) > width_ &&
+            font != Font::BODY) continue;
+        const int detail_line = ui::line_height(font);
+        const int max_columns = thermal_columns(font, column_gap);
+        const int value_height = ui::line_height(Font::VALUE);
+        const int status_height = ui::line_height(Font::HEADLINE);
+        const int header = inline_header ? std::max(status_height, value_height) : status_height + value_height;
+        const int title = title_ ? ui::line_height(Font::TITLE) : 0;
+        const int candidate_gap = ui::px(5);
+        const int candidate_bar = ui::px(10);
+        const int candidate_track = ui::px(4);
+        const int candidate_row_gap = ui::px(7);
+        const int preferred_columns = std::min({2, max_columns, std::max(1, temperature_count)});
+        for (int count = preferred_columns; count <= max_columns; ++count) {
+          const int rows = (temperature_count + count - 1) / count;
+          const int used = header + candidate_gap + candidate_bar +
+              (title_ ? title + candidate_gap : 0) + detail_count * (detail_line + candidate_gap) +
+              rows * (detail_line + candidate_gap + candidate_track + candidate_row_gap);
+          if (used > height_) continue;
+
+          const int spare = height_ - used;
+          // One increment per vertical gap, two for the progress bar and one per thermal track.
+          const int increments = 3 + (title_ != nullptr) + detail_count + 3 * rows;
+          const int extra = std::min(ui::px(24), spare / (increments + 2));
+          top_padding = (spare - extra * increments) / 2;
+          gap = candidate_gap + extra;
+          bar_height = candidate_bar + 2 * extra;
+          track_height = candidate_track + extra;
+          row_gap = candidate_row_gap + extra;
+          preferred_status = Font::HEADLINE;
+          preferred_value = Font::VALUE;
+          detail_font = font;
+          columns = count;
+          with_title = title_ != nullptr;
+          break;
+        }
+        if (preferred_value == Font::VALUE) break;
+      }
+    }
+    const int title_height = with_title ? ui::line_height(Font::TITLE) + gap : 0;
+    const int detail_line = ui::line_height(detail_font);
     const auto status = status_text_.empty()
         ? std::string(plugin_->text(configured_ ? "unknown" : "select_status")) : std::string(status_text_.c_str());
 
@@ -205,12 +256,11 @@ class PrinterTile : public tessera::Tile {
       snprintf(percentage, sizeof(percentage), "%d%%", whole);
     }
 
-    const bool inline_header = !compact_ && width_ >= ui::px(108);
     const int status_room = inline_header
-        ? width_ - ui::text_width("100%", large_ ? Font::VALUE : Font::HEADLINE) - gap - ui::px(2)
+        ? width_ - ui::text_width("100%", preferred_value) - gap - ui::px(2)
         : width_;
     Font status_font = Font::BODY;
-    for (auto candidate : {Font::TITLE, Font::BODY_LARGE}) {
+    for (auto candidate : {preferred_status, Font::TITLE, Font::BODY_LARGE}) {
       const int status_height = ui::line_height(candidate);
       const int header = inline_header ? std::max(status_height, line) : status_height + line;
       if (ui::text_width(status, candidate) <= status_room &&
@@ -221,8 +271,8 @@ class PrinterTile : public tessera::Tile {
     }
     const int status_line = ui::line_height(status_font);
     Font value_font = Font::BODY;
-    if (compact_ || inline_header) {
-      for (auto candidate : {large_ ? Font::VALUE : Font::HEADLINE, Font::TITLE, Font::BODY}) {
+    if (compact_ || inline_header || preferred_value == Font::VALUE) {
+      for (auto candidate : {preferred_value, Font::TITLE, Font::BODY}) {
         const int text_room = inline_header ? width_ / 2 : width_;
         const int header = inline_header ? std::max(status_line, ui::line_height(candidate))
                                          : status_line + ui::line_height(candidate);
@@ -235,9 +285,10 @@ class PrinterTile : public tessera::Tile {
     }
     const int value_line = ui::line_height(value_font);
     const int header_height = inline_header ? std::max(status_line, value_line) : status_line + value_line;
-    const int top = compact_ ? std::max(0, (height_ - header_height - gap - bar_height) / 2) : title_height;
-    if (title_) {
-      label(title_, title_text_.c_str(), Font::TITLE, 0, 0, width_);
+    const int top = compact_ ? std::max(0, (height_ - header_height - gap - bar_height) / 2) : top_padding + title_height;
+    if (title_) show(title_, with_title);
+    if (with_title) {
+      label(title_, title_text_.c_str(), Font::TITLE, 0, top_padding, width_);
       ui::set_color(title_, theme::INK);
     }
     if (inline_header) {
@@ -258,24 +309,20 @@ class PrinterTile : public tessera::Tile {
 
     auto detail = [&](lv_obj_t *object, const tessera::Text &text, theme::Role role) {
       if (!object) return;
-      const bool visible = !text.empty() && y + gap + line <= height_;
+      const bool visible = !text.empty() && y + gap + detail_line <= height_;
       show(object, visible);
       if (!visible) return;
       y += gap;
-      label(object, text.c_str(), Font::BODY, 0, y, width_);
+      label(object, text.c_str(), detail_font, 0, y, width_);
       ui::set_color(object, role);
-      y += line;
+      y += detail_line;
     };
     detail(remaining_, remaining_text_, theme::INK);
     detail(file_, file_text_, theme::MUTED);
     detail(layer_, layer_text_, theme::MUTED);
 
-    const int column_gap = ui::px(10);
-    const int columns = thermal_columns();
     const int cell_width = (width_ - (columns - 1) * column_gap) / columns;
-    const int track_height = ui::px(3);
-    const int row_height = line + gap + track_height;
-    const int row_gap = ui::px(7);
+    const int row_height = detail_line + gap + track_height;
     int placed = 0;
     for (auto &temperature : temperatures_) {
       if (!temperature.label) continue;
@@ -286,9 +333,9 @@ class PrinterTile : public tessera::Tile {
       show(temperature.label, visible);
       show(temperature.bar.track, visible);
       if (!visible) continue;
-      label(temperature.label, temperature.reading.c_str(), Font::BODY, x, row_y, cell_width);
+      label(temperature.label, temperature.reading.c_str(), detail_font, x, row_y, cell_width);
       ui::set_color(temperature.label, theme::INK);
-      temperature.bar.paint(x, row_y + line + gap, cell_width, track_height, temperature.fraction, Tone::BUSY);
+      temperature.bar.paint(x, row_y + detail_line + gap, cell_width, track_height, temperature.fraction, Tone::BUSY);
     }
   }
 
