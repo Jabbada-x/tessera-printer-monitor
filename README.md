@@ -7,10 +7,14 @@ See your 3D printer’s status and progress on Tessera. The 1×1 tile shows the 
 ## Set up
 
 1. In Home Assistant, add your printer and confirm that its status and progress sensors have values. For a Creator 5 or Creator 5 Pro, use the [FlashForge Creator 5 integration](https://github.com/Jabbada-x/ha-flashforge-creator5).
-2. Add the plugin to your Tessera screen. For a local install in Home Assistant, copy this folder to `tessera-plugins/printer_monitor/` in the Home Assistant configuration folder and select it in Tessera. Adding it builds the screen firmware.
+2. In Tessera under **Plugins**, select **3D Printer Monitor**, add it to your display and wait for the firmware build and installation.
 3. In the layout editor, add **3D Printer** and select the printer's **Print status** and **Print progress** sensors.
 4. Enlarge the tile and select any additional sensors. For the Creator 5, assign its print file, remaining print time, bed temperature and tools 1–4. The Creator 5 Pro also has a chamber sensor. Leave unavailable options empty.
 5. To monitor another printer, add a second tile and select its own sensors.
+
+## Install from GitHub or a local folder
+
+In **Plugins → Add with a link**, use the [plugin repository](https://github.com/Jabbada-x/tessera-printer-monitor). For a local install, copy this folder to `tessera-plugins/printer_monitor/` in the Home Assistant configuration folder and select it in Tessera.
 
 ## Other printers
 
@@ -28,5 +32,7 @@ For example, OctoPrint exposes the current printer state, job completion percent
 Missing progress is shown as a dash with an empty bar. The remaining time reflects the latest estimate from Home Assistant. Tessera delivers the selected sensor readings to each tile. Printer credentials stay in the Home Assistant integration.
 
 ## Validation
+
+Version 0.1.2 was tested successfully on physical 4-, 7- and 10-inch Tessera displays.
 
 See [validation and release preparation](VALIDATION.md).
