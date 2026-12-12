@@ -1,5 +1,9 @@
 # Änderungen
 
+## 0.2.0
+
+- Beim Tippen auf eine Druckerkachel mit zugewiesener Home-Assistant-Kamera öffnet sich ein Standbild.
+
 ## 0.1.2
 
 - Schrift, Balken und Abstände passen sich ab 2×2 an die Kachelfläche an.

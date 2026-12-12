@@ -1,6 +1,7 @@
 tiles:
   - tile: printer
     name: Creator 5 Pro
+    entity: camera.creator_printer
     options:
       status: sensor.creator_status
       progress: sensor.creator_progress
@@ -31,6 +32,7 @@ tiles:
     name: New printer
     sizes: [1x1]
 states:
+  camera.creator_printer: {state: idle}
   sensor.creator_status: {state: printing}
   sensor.creator_progress: {state: '63.7', attributes: {unit_of_measurement: '%'}}
   sensor.creator_file: {state: Bearing bracket V4.3mf}
@@ -49,3 +51,6 @@ states:
   sensor.workshop_nozzle: {state: '392', attributes: {unit_of_measurement: '°F'}}
   sensor.offline_status: {state: unavailable}
   sensor.offline_progress: {state: unavailable}
+
+cards:
+  - {card: printer_camera, entity: camera.creator_printer}

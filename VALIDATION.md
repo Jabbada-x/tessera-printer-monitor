@@ -13,6 +13,12 @@ python3 ../tessera-plugins/tools/store_image.py . --from .preview
 
 The preview fixture uses synthetic Creator 5 Pro and generic sensor readings. It covers 1×1 through full-page layouts and includes a second printer with Fahrenheit and layer readings, an offline printer and an unconfigured tile.
 
+## Camera preview 0.2.0
+
+On 12 December 2026, the catalog check, C++ sensor tests and strict simulator passed. The simulator used Tessera main at `3ae067a` and rendered four reference display profiles in light and dark. It exercised taps on camera-bound tiles, the card with a synthetic image, and the fallback on a display without picture support.
+
+For a physical test, assign a working Home Assistant camera under **Entity**, tap the tile, check that the picture fits the card, and use Back to return to the tile. The physical checks below apply to earlier versions.
+
 ## Results for 0.1.2
 
 On 29 November 2026, the catalog check and C++ sensor tests passed. The strict simulator rendered all four reference profiles in light and dark with zero warnings, using Tessera main at `b9c6a49`. The 2×2, larger and full-page previews were used to verify readable temperature labels and scaling in square, landscape and portrait layouts. The store image was regenerated from this run.

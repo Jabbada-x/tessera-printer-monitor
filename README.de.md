@@ -14,6 +14,10 @@ Die 1×1-Kachel zeigt Druckstatus, Prozentwert und Fortschrittsbalken. Mit mehr 
 
 Unter **Plugins** lässt sich das [GitHub-Repository](https://github.com/Jabbada-x/tessera-printer-monitor) auch per Link hinzufügen. Für eine lokale Installation diesen Ordner unter `tessera-plugins/printer_monitor/` im Home-Assistant-Konfigurationsordner ablegen und in Tessera auswählen.
 
+## Kameravorschau
+
+In den Tessera-Plugin-Details **Branch testen** auswählen und `camera-preview` eintragen. Nach dem Firmware-Bau in **Layout** die Druckerkachel öffnen und unter **Entität** die Druckerkamera auswählen. Die FlashForge-Integration stellt sie in [v0.1.4](https://github.com/Jabbada-x/ha-flashforge-creator5/releases/tag/v0.1.4) als **Druckerkamera** bzw. **Printer Camera** bereit. Layout speichern und auf die Kachel tippen, um ein Standbild zu öffnen. Mit Zurück schließt sich die Karte. Erneutes Öffnen fragt ein neues Bild an. Die Kamerazuordnung ist optional.
+
 ## Andere Drucker
 
 OctoPrint liefert beispielsweise Druckerstatus, Fortschritt, Dateiname sowie aktuelle Bett- und Düsentemperaturen. Für die Restzeit lässt sich aus dem geschätzten Endzeitpunkt per Home-Assistant-Template ein Dauer-Sensor ableiten. [OctoPrint-Integration](https://www.home-assistant.io/integrations/octoprint/#sensor)

@@ -63,6 +63,43 @@ struct Temperature {
   double fraction = missing;
 };
 
+class PrinterCameraCard : public tessera::Card {
+ public:
+  explicit PrinterCameraCard(const tessera::Plugin *plugin) : plugin_(plugin) {}
+
+  void open(const tessera::CardContext &context) override {
+    if (ui::pictures() && context.entity && std::strncmp(context.entity, "camera.", 7) == 0) {
+      picture_ = ui::picture(context.parent, tessera::Placeholder::NONE);
+      lv_obj_set_size(picture_, context.width, context.height);
+    }
+
+    message_ = ui::label(context.parent, Font::BODY, theme::INK);
+    lv_obj_set_width(message_, context.width);
+    lv_obj_set_y(message_, (context.height - ui::line_height(Font::BODY)) / 2);
+    lv_obj_set_style_text_align(message_, LV_TEXT_ALIGN_CENTER, 0);
+    if (picture_) {
+      ui::set_text(message_, plugin_->text("camera_loading"));
+      ui::set_picture(picture_, std::string("camera:") + context.entity, tessera::Fit::CONTAIN);
+    } else {
+      ui::set_text(message_, plugin_->text(ui::pictures() ? "camera_select" : "camera_unsupported"));
+    }
+  }
+
+  void on_picture(lv_obj_t *place, tessera::PictureState state) override {
+    if (place != picture_) return;
+    show(message_, state != tessera::PictureState::SHOWN);
+    if (state != tessera::PictureState::SHOWN) ui::set_text(message_, plugin_->text("camera_unavailable"));
+  }
+
+  void on_theme() override {
+    ui::set_color(message_, theme::INK);
+  }
+
+ private:
+  const tessera::Plugin *plugin_;
+  lv_obj_t *picture_{}, *message_{};
+};
+
 class PrinterTile : public tessera::Tile {
  public:
   explicit PrinterTile(const tessera::Plugin *plugin) : plugin_(plugin) {}
@@ -70,6 +107,8 @@ class PrinterTile : public tessera::Tile {
   void create(const tessera::TileContext &context) override {
     width_ = context.width;
     height_ = context.height;
+    camera_ = context.entity ? context.entity : "";
+    tile_ = context.tile;
     configured_ = selected(context, "status");
     compact_ = context.columns == 1 && context.rows == 1;
     large_ = context.full || (context.columns >= 2 && context.rows >= 2);
@@ -155,6 +194,11 @@ class PrinterTile : public tessera::Tile {
   }
 
   void on_theme() override { paint(); }
+
+  void on_tap() override {
+    if (std::strncmp(camera_.c_str(), "camera.", 7) == 0)
+      tessera::open_card(plugin_->plugin_id(), "printer_camera", camera_.c_str(), tile_);
+  }
 
  private:
   static bool selected(const tessera::TileContext &context, const char *key) {
@@ -340,11 +384,11 @@ class PrinterTile : public tessera::Tile {
   }
 
   const tessera::Plugin *plugin_;
-  int width_{}, height_{};
+  int width_{}, height_{}, tile_{};
   bool compact_{}, large_{}, configured_{};
   Tone tone_ = Tone::NORMAL;
   double progress_value_ = missing;
-  tessera::Text title_text_, status_text_, remaining_text_, file_text_, layer_text_;
+  tessera::Text camera_, title_text_, status_text_, remaining_text_, file_text_, layer_text_;
   lv_obj_t *title_{}, *status_{}, *progress_{}, *remaining_{}, *file_{}, *layer_{};
   Bar progress_bar_;
   std::array<Temperature, temperature_keys.size()> temperatures_;
@@ -354,6 +398,7 @@ class PrinterTile : public tessera::Tile {
 
 void PrinterMonitor::setup() {
   add_tile("printer", [this]() { return new PrinterTile(this); });
+  add_card("printer_camera", [this]() { return new PrinterCameraCard(this); }, true);
 }
 
 }  // namespace esphome::printer_monitor

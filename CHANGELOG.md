@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+
+- Tap a printer tile with a selected Home Assistant camera to open a still image.
+
 ## 0.1.2
 
 - Scaled text, charts and spacing on tiles from 2×2 up to full screen.

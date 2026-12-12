@@ -16,6 +16,10 @@ See your 3D printer’s status and progress on Tessera. The 1×1 tile shows the 
 
 In **Plugins → Add with a link**, use the [plugin repository](https://github.com/Jabbada-x/tessera-printer-monitor). For a local install, copy this folder to `tessera-plugins/printer_monitor/` in the Home Assistant configuration folder and select it in Tessera.
 
+## Camera preview
+
+In the Tessera plugin details, use **Test a branch** and select `camera-preview`. After the firmware build, open the printer tile settings in **Layout** and select the printer camera under **Entity**. The FlashForge integration exposes it as **Printer Camera** in [v0.1.4](https://github.com/Jabbada-x/ha-flashforge-creator5/releases/tag/v0.1.4). Save and tap the tile to open a still image. Use Back to close the card. Opening it again requests a new image. The camera assignment is optional.
+
 ## Other printers
 
 For example, OctoPrint exposes the current printer state, job completion percentage, file name and actual bed and nozzle temperatures. To display its estimated finish timestamp as time remaining, expose the difference as a duration sensor in Home Assistant. [OctoPrint integration](https://www.home-assistant.io/integrations/octoprint/#sensor)

@@ -18,7 +18,8 @@
     "tool_4": "Tool 4 temperature",
     "chamber": "Chamber temperature",
     "layer": "Current layer",
-    "layers": "Total layers"
+    "layers": "Total layers",
+    "camera_card": "Printer camera"
   },
   "screen": {
     "select_status": "Set status",
@@ -46,6 +47,10 @@
     "tool_2": "Tool 2",
     "tool_3": "Tool 3",
     "tool_4": "Tool 4",
-    "chamber": "Chamber"
+    "chamber": "Chamber",
+    "camera_loading": "Loading camera picture",
+    "camera_select": "Choose a camera in the tile settings",
+    "camera_unsupported": "Pictures unavailable on this display",
+    "camera_unavailable": "Camera picture unavailable"
   }
 }

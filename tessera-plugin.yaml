@@ -1,5 +1,5 @@
 id: printer_monitor
-version: 0.1.2
+version: 0.2.0
 api: '0.25'
 icon: printer-3d
 maintainer: Jabbada-x
@@ -20,6 +20,7 @@ tiles:
     full: true
   memory: 5120
   example: example
+  domains: [camera]
   options:
   - id: status
     kind: entity
@@ -97,3 +98,8 @@ tiles:
     domains:
     - sensor
     label: layers
+cards:
+- id: printer_camera
+  name: camera_card
+  wide: true
+  pictures: 1

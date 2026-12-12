@@ -18,7 +18,8 @@
     "tool_4": "Temperatur Werkzeug 4",
     "chamber": "Bauraumtemperatur",
     "layer": "Aktuelle Schicht",
-    "layers": "Schichten gesamt"
+    "layers": "Schichten gesamt",
+    "camera_card": "Druckerkamera"
   },
   "screen": {
     "select_status": "Status wählen",
@@ -46,6 +47,10 @@
     "tool_2": "Kopf 2",
     "tool_3": "Kopf 3",
     "tool_4": "Kopf 4",
-    "chamber": "Bauraum"
+    "chamber": "Bauraum",
+    "camera_loading": "Kamerabild wird geladen",
+    "camera_select": "Kamera in der Kachel auswählen",
+    "camera_unsupported": "Display unterstützt keine Bilder",
+    "camera_unavailable": "Kamerabild nicht verfügbar"
   }
 }
