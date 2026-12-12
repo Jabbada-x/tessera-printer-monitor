@@ -14,9 +14,9 @@ Die 1×1-Kachel zeigt Druckstatus, Prozentwert und Fortschrittsbalken. Mit mehr 
 
 Unter **Plugins** lässt sich das [GitHub-Repository](https://github.com/Jabbada-x/tessera-printer-monitor) auch per Link hinzufügen. Für eine lokale Installation diesen Ordner unter `tessera-plugins/printer_monitor/` im Home-Assistant-Konfigurationsordner ablegen und in Tessera auswählen.
 
-## Kameravorschau
+## Druckerkamera
 
-In den Tessera-Plugin-Details **Branch testen** auswählen und `camera-preview` eintragen. Nach dem Firmware-Bau in **Layout** die Druckerkachel öffnen und unter **Entität** die Druckerkamera auswählen. Die FlashForge-Integration stellt sie in [v0.1.4](https://github.com/Jabbada-x/ha-flashforge-creator5/releases/tag/v0.1.4) als **Druckerkamera** bzw. **Printer Camera** bereit. Layout speichern und auf die Kachel tippen, um ein Standbild zu öffnen. Mit Zurück schließt sich die Karte. Erneutes Öffnen fragt ein neues Bild an. Die Kamerazuordnung ist optional.
+In **Layout** die Einstellungen der Druckerkachel öffnen und unter **Entität** eine Kamera aus Home Assistant auswählen. Die FlashForge-Integration stellt sie in [v0.1.4](https://github.com/Jabbada-x/ha-flashforge-creator5/releases/tag/v0.1.4) als **Druckerkamera** bzw. **Printer Camera** bereit. Das Layout speichern und auf die Kachel tippen, um ein Standbild zu öffnen. Mit **Zurück** geht es wieder zur Kachel. Die Kamerazuordnung ist optional.
 
 ## Andere Drucker
 

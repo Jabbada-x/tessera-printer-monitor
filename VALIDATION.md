@@ -13,11 +13,11 @@ python3 ../tessera-plugins/tools/store_image.py . --from .preview
 
 The preview fixture uses synthetic Creator 5 Pro and generic sensor readings. It covers 1×1 through full-page layouts and includes a second printer with Fahrenheit and layer readings, an offline printer and an unconfigured tile.
 
-## Camera preview 0.2.0
+## Results for 0.2.0
 
 On 12 December 2026, the catalog check, C++ sensor tests and strict simulator passed. The simulator used Tessera main at `3ae067a` and rendered four reference display profiles in light and dark. It exercised taps on camera-bound tiles, the card with a synthetic image, and the fallback on a display without picture support.
 
-For a physical test, assign a working Home Assistant camera under **Entity**, tap the tile, check that the picture fits the card, and use Back to return to the tile. The physical checks below apply to earlier versions.
+The maintainer confirmed the camera feature worked on physical hardware with the preview that became 0.2.0. The official simulator also passed all four reference display profiles with zero warnings after the preview artwork was updated.
 
 ## Results for 0.1.2
 
@@ -43,7 +43,7 @@ Before release, inspect both themes, especially the 1×1 tile and the full Creat
 
 1. Host the plugin in a public GitHub repository with issues enabled. The prepared community entry assumes `Jabbada-x/tessera-printer-monitor`. Update it if the final repository differs.
 2. Run **Validate plugin** on the default branch. Commit the generated `store.png` after inspecting it. The **Import verified store image** workflow can commit the PNG from a successful default-branch run.
-3. Create the GitHub release `v0.1.2` from the commit containing the manifest, changelog and verified image.
-4. Open a pull request to the official catalog with `publishing/community/printer_monitor.yaml` installed as `community/printer_monitor.yaml`.
+3. Create a GitHub release with a tag matching the manifest from the commit containing the manifest, changelog and verified image.
+4. The [existing Tessera Community catalog entry](https://github.com/MaxGramser/tessera-plugins/blob/main/community/printer_monitor.yaml) follows published releases.
 
 [Tessera publishing requirements](https://github.com/MaxGramser/tessera-plugins/blob/main/docs/PUBLISHING.md)

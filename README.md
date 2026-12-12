@@ -16,9 +16,9 @@ See your 3D printer’s status and progress on Tessera. The 1×1 tile shows the 
 
 In **Plugins → Add with a link**, use the [plugin repository](https://github.com/Jabbada-x/tessera-printer-monitor). For a local install, copy this folder to `tessera-plugins/printer_monitor/` in the Home Assistant configuration folder and select it in Tessera.
 
-## Camera preview
+## Printer camera
 
-In the Tessera plugin details, use **Test a branch** and select `camera-preview`. After the firmware build, open the printer tile settings in **Layout** and select the printer camera under **Entity**. The FlashForge integration exposes it as **Printer Camera** in [v0.1.4](https://github.com/Jabbada-x/ha-flashforge-creator5/releases/tag/v0.1.4). Save and tap the tile to open a still image. Use Back to close the card. Opening it again requests a new image. The camera assignment is optional.
+In **Layout**, open the printer tile settings and choose a Home Assistant camera under **Entity**. The FlashForge integration exposes it as **Printer Camera** in [v0.1.4](https://github.com/Jabbada-x/ha-flashforge-creator5/releases/tag/v0.1.4). Save the layout and tap the tile to open a still image. Use **Back** to return to the tile. The camera assignment is optional.
 
 ## Other printers
 
