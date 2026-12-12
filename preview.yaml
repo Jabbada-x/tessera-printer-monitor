@@ -54,3 +54,8 @@ states:
 
 cards:
   - {card: printer_camera, entity: camera.creator_printer}
+
+pictures:
+  # Synthetic camera frame generated with ImageGen for the simulator and catalog artwork.
+  # Prompt: Realistische Querformataufnahme aus der fest montierten Innenkamera eines geschlossenen FDM-3D-Druckers: leicht erhöhte Weitwinkelperspektive aus einer vorderen Ecke, türkisfarbene halb gedruckte Halterung mit klaren Schichtlinien mittig auf der texturierten Druckplatte, Druckkopf direkt darüber, neutral beleuchteter dunkler Bauraum. Klar erkennbar als kleines Vorschaubild, authentischer Standbildcharakter, ohne Schrift, Logos oder Bedienoberfläche.
+  "camera:camera.creator_printer": preview/printer-camera.jpg
